@@ -143,16 +143,17 @@ svg text{font-family:inherit}
 
     <div class="card">
       <div class="row">
-        <label class="grow" style="display:block">
-          <span class="fine" id="lblAge"></span>
+        <div class="grow">
+          <label class="fine" id="lblAge" for="inAge"></label>
           <input id="inAge" type="number" inputmode="numeric" min="10" max="90" step="1"
-                 style="width:100%;min-height:48px;margin-top:6px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;padding:0 14px">
-        </label>
-        <label class="grow" style="display:block">
-          <span class="fine" id="lblName"></span>
+                 aria-required="true" aria-describedby="inAgeHint"
+                 style="display:block;width:100%;min-height:48px;margin-top:6px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;padding:0 14px">
+        </div>
+        <div class="grow">
+          <label class="fine" id="lblName" for="inName"></label>
           <input id="inName" type="text" autocomplete="off" maxlength="40"
-                 style="width:100%;min-height:48px;margin-top:6px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;padding:0 14px">
-        </label>
+                 style="display:block;width:100%;min-height:48px;margin-top:6px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;padding:0 14px">
+        </div>
       </div>
       <p class="fine" id="inAgeHint" style="margin-top:10px"></p>
       <p class="fine" id="inErr" style="color:var(--warn);margin:6px 0 0;display:none"></p>
@@ -1309,6 +1310,11 @@ $('btnStart').addEventListener('click', function(){
   state.age = a;
   state.name = $('inName').value.trim();
   startSession();
+});
+/* the age error appears only after a submit attempt, and clears once the value is valid */
+$('inAge').addEventListener('input', function(){
+  const a = parseInt($('inAge').value, 10);
+  if(a >= 10 && a <= 90) $('inErr').style.display = 'none';
 });
 $('btnBegin').addEventListener('click', beginSubtest);
 $('btnSkip').addEventListener('click', function(){
