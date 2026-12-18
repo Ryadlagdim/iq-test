@@ -1,0 +1,1330 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Test d'estimation du QI : raisonnement fluide, verbal, numérique, mémoire de travail, vitesse de traitement. Trilingual FR / EN / AR.">
+<meta name="color-scheme" content="light dark">
+<title>Estimation du QI</title>
+<style>
+:root{
+  --bg:#f4f6f8; --card:#ffffff; --ink:#131820; --muted:#5a6472; --line:#e1e5eb;
+  --brand:#2f6df6; --brandInk:#ffffff; --soft:#edf2fe; --ok:#157347; --warn:#b4451b;
+  --warnbg:#fdecea; --r:14px; --maxw:720px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0e1116; --card:#151a22; --ink:#e9edf3; --muted:#98a2b0; --line:#242b36;
+         --soft:#1a2130; --brand:#6b93ff; --brandInk:#0b0f14; --warnbg:#2a1614; --ok:#4ade80;}
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,"Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;-webkit-text-size-adjust:100%;overflow-wrap:break-word}
+.app{max-width:var(--maxw);margin:0 auto;padding:16px 16px 56px}
+h1,h2,h3{margin:0 0 .45em;line-height:1.25}
+h1{font-size:1.55rem;letter-spacing:-.01em}
+h2{font-size:1.2rem}
+h3{font-size:1rem}
+p{margin:0 0 .8em}
+ul,ol{margin:0 0 .8em;padding-inline-start:1.2em}
+li{margin:0 0 .3em}
+a{color:var(--brand)}
+.screen[hidden]{display:none}
+[hidden]{display:none!important}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card+.card{margin-top:12px}
+.lead{color:var(--muted)}
+.fine{font-size:.82rem;color:var(--muted);line-height:1.5}
+.center{text-align:center}
+.stack>*+*{margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:0 18px;
+  border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  font:inherit;font-weight:600;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.btn:hover{border-color:var(--brand)}
+.btn-primary{background:var(--brand);border-color:var(--brand);color:var(--brandInk)}
+.btn-primary:hover{filter:brightness(1.06)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-block{width:100%}
+.btn-ghost{background:transparent}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grow{flex:1 1 140px}
+.lang-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0}
+.lang-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:0 18px;
+  border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);
+  font:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;width:100%;text-align:start}
+.lang-btn:hover{border-color:var(--brand);background:var(--soft)}
+.lang-btn span.native{font-weight:700}
+.lang-btn span.sub{font-weight:400;font-size:.85rem;color:var(--muted)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.pill{font-variant-numeric:tabular-nums;font-weight:700;padding:4px 11px;border-radius:99px;background:var(--soft);
+  font-size:.9rem;white-space:nowrap}
+.pill.warn{background:var(--warnbg);color:var(--warn)}
+.prog{height:6px;background:var(--soft);border-radius:99px;overflow:hidden;margin:0 0 14px}
+.prog>i{display:block;height:100%;background:var(--brand);transition:width .18s linear;width:0}
+.qtext{font-size:1.08rem;font-weight:600;margin:0 0 14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts.one{grid-template-columns:1fr}
+.opt{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;border:1px solid var(--line);
+  border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:1rem;font-weight:500;
+  cursor:pointer;text-align:start;width:100%}
+.opt:hover{border-color:var(--brand);background:var(--soft)}
+.opt .k{flex:0 0 auto;display:grid;place-items:center;width:24px;height:24px;border-radius:8px;
+  background:var(--soft);font-size:.78rem;font-weight:700;color:var(--muted)}
+.opt.picked{border-color:var(--brand);background:var(--soft)}
+.mx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:340px;margin:0 auto 16px}
+.mx .cell{aspect-ratio:1/1;border:1px solid var(--line);border-radius:10px;background:var(--card);
+  display:grid;place-items:center;padding:6px}
+.mx .cell svg{width:100%;height:100%;display:block}
+.mx .cell.q{border-style:dashed;color:var(--muted);font-size:1.5rem;font-weight:700}
+.mxopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:340px;margin:0 auto}
+.mxopts .opt{padding:6px;justify-content:center;aspect-ratio:1/1;min-height:0}
+.mxopts .opt svg{width:100%;height:100%;display:block}
+.digits{font-size:2.6rem;font-weight:700;letter-spacing:.14em;text-align:center;font-variant-numeric:tabular-nums;
+  min-height:1.35em;margin:14px 0;direction:ltr;unicode-bidi:isolate}
+.span-in{display:flex;gap:10px;margin-top:12px}
+.span-in input{flex:1 1 auto;min-height:52px;border:1px solid var(--line);border-radius:12px;background:var(--card);
+  color:var(--ink);font:inherit;font-size:1.2rem;padding:0 14px;letter-spacing:.14em;direction:ltr;text-align:center}
+.key{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 14px}
+.key .kc{border:1px solid var(--line);border-radius:9px;padding:5px 3px;text-align:center;background:var(--soft)}
+.key .kc svg{width:100%;height:26px;display:block}
+.key .kc b{font-size:.86rem;font-variant-numeric:tabular-nums}
+.speed-q{display:grid;place-items:center;margin:6px 0 14px}
+.speed-q svg{width:78px;height:78px}
+.speed-opts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.speed-opts .opt{justify-content:center;padding:8px 0;min-height:52px;font-size:1.1rem;font-weight:700}
+.iq{font-size:3.6rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;margin:0}
+.ci{font-size:1.02rem;color:var(--muted);font-weight:600;margin:6px 0 0}
+.badge{display:inline-block;padding:4px 11px;border-radius:99px;background:var(--soft);font-weight:600;font-size:.9rem}
+.tbl{width:100%;border-collapse:collapse;font-size:.9rem;margin:4px 0 0}
+.tbl th,.tbl td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:start}
+.tbl th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700}
+.tbl td.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{border-inline-start:3px solid var(--brand);background:var(--soft);padding:12px 14px;border-radius:10px;font-size:.9rem}
+.note.warn{border-inline-start-color:var(--warn);background:var(--warnbg)}
+.hist-item{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.hist-item:last-child{border-bottom:0}
+.hist-item b{font-size:1.05rem;font-variant-numeric:tabular-nums}
+.num{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.rtl-fix{direction:ltr;unicode-bidi:isolate}
+svg text{font-family:inherit}
+.mxopts .opt:nth-child(5){grid-column:1/-1;aspect-ratio:auto;min-height:84px}
+@media (max-width:420px){
+  .opts{grid-template-columns:1fr}
+  .mxopts{grid-template-columns:1fr 1fr}
+  .iq{font-size:3rem}
+}
+@media (min-width:560px){
+  .lang-grid{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+<main class="app">
+
+  <!-- ============ language ============ -->
+  <section class="screen" id="s-lang">
+    <div class="card">
+      <h1>Estimation du QI</h1>
+      <p class="lead" id="langLead">Choisissez la langue · Choose your language · اختر اللغة</p>
+      <div class="lang-grid">
+        <button class="lang-btn" data-lang="fr"><span class="native">Français</span><span class="sub">FR</span></button>
+        <button class="lang-btn" data-lang="en"><span class="native">English</span><span class="sub">EN</span></button>
+        <button class="lang-btn" data-lang="ar"><span class="native" dir="rtl">العربية</span><span class="sub">AR</span></button>
+      </div>
+      <p class="fine" id="langFine"></p>
+    </div>
+  </section>
+
+  <!-- ============ intro ============ -->
+  <section class="screen" id="s-intro" hidden>
+    <div class="card">
+      <h1 id="inTitle"></h1>
+      <p class="lead" id="inLead"></p>
+      <ul class="fine" id="inList"></ul>
+      <div class="note" id="inNote"></div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <label class="grow" style="display:block">
+          <span class="fine" id="lblAge"></span>
+          <input id="inAge" type="number" inputmode="numeric" min="10" max="90" step="1"
+                 style="width:100%;min-height:48px;margin-top:6px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;padding:0 14px">
+        </label>
+        <label class="grow" style="display:block">
+          <span class="fine" id="lblName"></span>
+          <input id="inName" type="text" autocomplete="off" maxlength="40"
+                 style="width:100%;min-height:48px;margin-top:6px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;padding:0 14px">
+        </label>
+      </div>
+      <p class="fine" id="inAgeHint" style="margin-top:10px"></p>
+      <p class="fine" id="inErr" style="color:var(--warn);margin:6px 0 0;display:none"></p>
+    </div>
+
+    <div class="row" style="margin-top:14px">
+      <button class="btn btn-primary btn-block" id="btnStart"></button>
+    </div>
+  </section>
+
+  <!-- ============ subtest brief ============ -->
+  <section class="screen" id="s-brief" hidden>
+    <div class="card">
+      <p class="fine" id="brStep"></p>
+      <h2 id="brName"></h2>
+      <p id="brDesc"></p>
+      <p class="fine" id="brMeta"></p>
+      <div class="note" id="brNote"></div>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn btn-primary btn-block" id="btnBegin"></button>
+    </div>
+  </section>
+
+  <!-- ============ items ============ -->
+  <section class="screen" id="s-item" hidden>
+    <div class="head">
+      <div>
+        <div class="fine" id="itemSub"></div>
+        <div class="fine" id="itemCount"></div>
+      </div>
+      <div class="pill" id="itemTimer" hidden>--</div>
+    </div>
+    <div class="prog"><i id="itemProg"></i></div>
+    <div id="itemBody"></div>
+    <div class="row" style="margin-top:14px" id="itemFoot" hidden>
+      <button class="btn btn-ghost grow" id="btnSkip"></button>
+    </div>
+  </section>
+
+  <!-- ============ results ============ -->
+  <section class="screen" id="s-results" hidden>
+    <div class="card center">
+      <p class="fine" id="resLabel"></p>
+      <p class="iq" id="resIQ">–</p>
+      <p class="ci" id="resCI"></p>
+      <p style="margin:10px 0 0"><span class="badge" id="resBand"></span></p>
+      <p class="fine" id="resPct" style="margin-top:10px"></p>
+    </div>
+    <div class="card">
+      <h3 id="resSubTitle"></h3>
+      <table class="tbl">
+        <thead><tr><th id="thSub"></th><th id="thRaw"></th><th id="thSS"></th><th id="thCI"></th></tr></thead>
+        <tbody id="resTbody"></tbody>
+      </table>
+      <p class="fine" id="resSubNote" style="margin-top:10px"></p>
+    </div>
+    <div class="card">
+      <h3 id="resHonTitle"></h3>
+      <p class="fine" id="resHon"></p>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn btn-primary grow" id="btnAgain"></button>
+      <button class="btn grow" id="btnHist"></button>
+      <button class="btn grow" id="btnMethod"></button>
+    </div>
+  </section>
+
+  <!-- ============ history ============ -->
+  <section class="screen" id="s-history" hidden>
+    <div class="card">
+      <h2 id="hiTitle"></h2>
+      <p class="fine" id="hiNote"></p>
+      <div id="hiList"></div>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn btn-primary grow" id="btnHiBack"></button>
+      <button class="btn grow" id="btnHiClear"></button>
+    </div>
+  </section>
+
+  <!-- ============ method ============ -->
+  <section class="screen" id="s-method" hidden>
+    <div class="card" id="methodBody"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn btn-primary btn-block" id="btnMeBack"></button>
+    </div>
+  </section>
+
+</main>
+<script>
+/* ============================================================
+   Interface strings. fr / en / ar. Item content lives in ITEMS.
+   ============================================================ */
+const I18N = {
+fr: {
+  code:"fr", dir:"ltr",
+  langLead:"Choisissez la langue · Choose your language · اختر اللغة",
+  langFine:"Le test existe en trois langues. Les épreuves verbales ont été écrites séparément pour chaque langue, pas traduites mot à mot.",
+  inTitle:"Estimation du QI",
+  inLead:"Cinq épreuves, environ 20 à 25 minutes. Chaque épreuve mesure une capacité différente ; le score final combine les cinq.",
+  inList:[
+    "Raisonnement fluide — 12 matrices, 8 min",
+    "Raisonnement verbal — 12 items, 5 min",
+    "Raisonnement numérique — 12 items, 6 min",
+    "Mémoire de travail — empans en avant et en arrière, sans limite de temps",
+    "Vitesse de traitement — 60 secondes chronométrées"
+  ],
+  inNote:"Le score est calculé comme dans un test étalonné : difficulté de chaque item, note standard par épreuve, QI de déviation (moyenne 100, écart-type 15) et intervalle de confiance. Les paramètres sont fixés a priori et non estimés sur un échantillon réel : lisez la méthode avant de conclure quoi que ce soit sur vous-même.",
+  lblAge:"Âge (années)",
+  lblName:"Prénom (facultatif)",
+  inAgeHint:"L'âge sert à ajuster les normes : les scores attendus varient avec l'âge, surtout avant 20 ans.",
+  inErrAge:"Entrez un âge entre 10 et 90 ans.",
+  btnStart:"Commencer",
+  brStep:"Épreuve {n} sur {t}",
+  brName:"",
+  brTime:"Durée : {t}",
+  brNoTime:"Sans limite de temps",
+  brNote:"Répondez sans aide, sans calculatrice et sans chercher sur internet : sinon le score ne veut plus rien dire.",
+  btnBegin:"Démarrer l'épreuve",
+  itemCount:"Item {n} sur {t}",
+  btnSkip:"Passer",
+  sub1:"Raisonnement fluide",
+  sub1d:"Complétez la matrice : trouvez la figure qui manque dans la case vide.",
+  sub2:"Raisonnement verbal",
+  sub2d:"Analogies et intrus : choisissez la réponse qui complète ou qui détonne.",
+  sub3:"Raisonnement numérique",
+  sub3d:"Suites logiques et petits problèmes de calcul.",
+  sub4:"Mémoire de travail",
+  sub4d:"Des chiffres s'affichent un par un. Répétez-les dans l'ordre, puis à l'envers.",
+  sub5:"Vitesse de traitement",
+  sub5d:"Un symbole s'affiche : cliquez le chiffre qui lui correspond dans la clé, le plus vite possible.",
+  spanFwd:"Répétez les chiffres dans le même ordre.",
+  spanBwd:"Répétez les chiffres à l'envers (du dernier au premier).",
+  spanShow:"Regardez…",
+  spanNow:"À vous :",
+  spanPh:"chiffres",
+  spanOk:"Valider",
+  spanLeft:"{s} s",
+  speedLeft:"{s} s",
+  speedQ:"Quel chiffre correspond à ce symbole ?",
+  raw1:"justes / 12",
+  raw2:"justes / 12",
+  raw3:"justes / 12",
+  raw4:"empan",
+  raw5:"en 60 s",
+  resLabel:"QI estimé",
+  resCI:"Intervalle de confiance à 90 % : {lo} – {hi}",
+  resPct:"Centile {p} dans le groupe d'âge de référence",
+  resSubTitle:"Détail par épreuve",
+  thSub:"Épreuve",
+  thRaw:"Brut",
+  thSS:"Note standard",
+  thCI:"IC 90 %",
+  resSubNote:"Notes standard : moyenne 10, écart-type 3. Elles situent chaque capacité séparément ; un profil hétérogène est courant et n'est pas une erreur de mesure.",
+  resHonTitle:"À lire avant d'y croire",
+  resHon:"Ce chiffre est une estimation, pas un diagnostic. Le test est auto-administré, les items ont été calibrés a priori et non sur un échantillon représentatif : il n'a aucune validation clinique. Un vrai bilan passe par un psychologue et plusieurs heures d'épreuves. Prenez l'intervalle au sérieux et le chiffre au second degré.",
+  band1:"Très supérieur",
+  band2:"Supérieur",
+  band3:"Moyen supérieur",
+  band4:"Moyen",
+  band5:"Moyen inférieur",
+  band6:"Limite",
+  band7:"Très faible",
+  btnAgain:"Refaire le test",
+  btnHist:"Historique",
+  btnMethod:"Méthode",
+  hiTitle:"Vos résultats",
+  hiNote:"Enregistrés sur cet appareil uniquement, dans le navigateur. Rien n'est envoyé nulle part.",
+  hiEmpty:"Aucun résultat enregistré pour l'instant.",
+  btnHiBack:"Retour",
+  btnHiClear:"Effacer l'historique",
+  hiCleared:"Historique effacé.",
+  timeUp:"Temps écoulé",
+  method:[
+    ["Structure","Cinq épreuves, chacune mesurant une capacité distincte : raisonnement fluide (matrices), raisonnement verbal (analogies, intrus), raisonnement numérique (suites, problèmes), mémoire de travail (empans en avant et en arrière) et vitesse de traitement (appariement de symboles chronométré). Les items de chaque épreuve sont ordonnés du plus facile au plus difficile."],
+    ["Scoring","Chaque item a une difficulté exprimée sur une échelle logistique (logits), fixée a priori par construction de l'item. Les réponses sont traitées par un modèle logistique à deux paramètres (2PL) et l'aptitude est estimée par la moyenne a posteriori (EAP) sur une grille de -4 à +4, avec une distribution normale standard en a priori. L'écart-type de la loi a posteriori donne l'erreur standard conditionnelle de chaque épreuve : c'est ce qui produit l'intervalle de confiance, au lieu d'un chiffre unique."],
+    ["Agrégation et QI","La note standard de chaque épreuve vaut 10 + 3 × aptitude (moyenne 10, écart-type 3). Le QI combine les cinq aptitudes avec des pondérations reflétant leur saturation en facteur général (fluide 0,30 ; verbal 0,25 ; numérique 0,20 ; mémoire 0,15 ; vitesse 0,10), puis est standardisé sur l'échelle de déviation : moyenne 100, écart-type 15. L'erreur standard du QI combine celles des épreuves, et l'intervalle à 90 % vaut ±1,645 erreur standard."],
+    ["Âge","L'âge déclaré ajuste les normes par une courbe de développement provisoire : le score attendu monte jusqu'à environ 20 ans puis décline lentement, plus tôt pour la vitesse de traitement que pour le raisonnement verbal. Cet ajustement est un modèle théorique, pas une norme empirique par âge : il replace le score par rapport à l'adulte jeune de référence, il ne prétend pas égaler les tables d'un test étalonné."],
+    ["Ce que ce test n'est pas","Aucun échantillon normatif n'a été constitué, aucune fidélité test-retest n'a été mesurée, et les difficultés des items n'ont pas été estimées sur des réponses réelles. La corrélation entre épreuves est supposée (0,60) pour calculer l'erreur du QI composite. Les résultats restent sur votre appareil : aucun serveur, aucune donnée envoyée. Pour un chiffre qui compte vraiment, adressez-vous à un psychologue."]
+  ]
+},
+en: {
+  code:"en", dir:"ltr",
+  langLead:"Choisissez la langue · Choose your language · اختر اللغة",
+  langFine:"The test exists in three languages. The verbal items were written separately in each language, not translated word for word.",
+  inTitle:"IQ estimate",
+  inLead:"Five subtests, about 20 to 25 minutes. Each measures a different ability; the final score combines all five.",
+  inList:[
+    "Fluid reasoning — 12 matrices, 8 min",
+    "Verbal reasoning — 12 items, 5 min",
+    "Numerical reasoning — 12 items, 6 min",
+    "Working memory — forward and backward span, untimed",
+    "Processing speed — 60 seconds on the clock"
+  ],
+  inNote:"The score is built the way a standardised test is built: an item difficulty for every item, a standard score per subtest, a deviation IQ (mean 100, SD 15) and a confidence interval. The parameters are set a priori rather than estimated from a real sample, so read the method before concluding anything about yourself.",
+  lblAge:"Age (years)",
+  lblName:"First name (optional)",
+  inAgeHint:"Age adjusts the norms: expected scores change with age, especially below 20.",
+  inErrAge:"Enter an age between 10 and 90.",
+  btnStart:"Start",
+  brStep:"Subtest {n} of {t}",
+  brName:"",
+  brTime:"Time limit: {t}",
+  brNoTime:"No time limit",
+  brNote:"Answer without help, without a calculator and without looking anything up: otherwise the score means nothing.",
+  btnBegin:"Begin the subtest",
+  itemCount:"Item {n} of {t}",
+  btnSkip:"Skip",
+  sub1:"Fluid reasoning",
+  sub1d:"Complete the matrix: find the figure that belongs in the empty cell.",
+  sub2:"Verbal reasoning",
+  sub2d:"Analogies and odd-one-out: pick the answer that completes the pattern or does not belong.",
+  sub3:"Numerical reasoning",
+  sub3d:"Number sequences and short arithmetic problems.",
+  sub4:"Working memory",
+  sub4d:"Digits appear one at a time. Repeat them in order, then backwards.",
+  sub5:"Processing speed",
+  sub5d:"A symbol appears: tap the digit it matches in the key, as fast as you can.",
+  spanFwd:"Repeat the digits in the same order.",
+  spanBwd:"Repeat the digits backwards (last to first).",
+  spanShow:"Watch…",
+  spanNow:"Your turn:",
+  spanPh:"digits",
+  spanOk:"Submit",
+  spanLeft:"{s} s",
+  speedLeft:"{s} s",
+  speedQ:"Which digit matches this symbol?",
+  raw1:"correct / 12",
+  raw2:"correct / 12",
+  raw3:"correct / 12",
+  raw4:"span",
+  raw5:"in 60 s",
+  resLabel:"Estimated IQ",
+  resCI:"90% confidence interval: {lo} – {hi}",
+  resPct:"{p}th percentile in the reference age group",
+  resSubTitle:"Subtest detail",
+  thSub:"Subtest",
+  thRaw:"Raw",
+  thSS:"Standard score",
+  thCI:"90% CI",
+  resSubNote:"Standard scores: mean 10, SD 3. Each one places a single ability; a mixed profile is common and is not a measurement error.",
+  resHonTitle:"Read this before believing the number",
+  resHon:"This score is an estimate, not a diagnosis. The test is self-administered, the items were calibrated a priori rather than on a representative sample, and it has no clinical validation. A real assessment takes a psychologist and several hours of testing. Take the interval seriously and the single number lightly.",
+  band1:"Very superior",
+  band2:"Superior",
+  band3:"High average",
+  band4:"Average",
+  band5:"Low average",
+  band6:"Borderline",
+  band7:"Very low",
+  btnAgain:"Take it again",
+  btnHist:"History",
+  btnMethod:"Method",
+  hiTitle:"Your results",
+  hiNote:"Stored on this device only, in the browser. Nothing is sent anywhere.",
+  hiEmpty:"No saved result yet.",
+  btnHiBack:"Back",
+  btnHiClear:"Clear history",
+  hiCleared:"History cleared.",
+  timeUp:"Time is up",
+  method:[
+    ["Structure","Five subtests, each measuring a distinct ability: fluid reasoning (matrices), verbal reasoning (analogies, odd-one-out), numerical reasoning (sequences, problems), working memory (forward and backward span) and processing speed (timed symbol matching). Items within a subtest run from easiest to hardest."],
+    ["Scoring","Every item carries a difficulty on a logistic scale (logits), fixed a priori when the item was written. Responses are modelled with a two-parameter logistic model (2PL) and ability is estimated as the expected a posteriori value (EAP) on a grid from -4 to +4 with a standard normal prior. The posterior standard deviation gives the conditional standard error of each subtest, which is what produces the confidence interval instead of a bare number."],
+    ["Composite and IQ","Each subtest standard score is 10 + 3 x ability (mean 10, SD 3). The IQ combines the five abilities with weights reflecting their general-factor saturation (fluid 0.30, verbal 0.25, numerical 0.20, memory 0.15, speed 0.10), then is placed on the deviation scale: mean 100, SD 15. The composite standard error combines the subtest errors and the 90% interval is ±1.645 standard errors."],
+    ["Age","The age you enter adjusts the norms through a provisional developmental curve: expected scores rise to about age 20 and then decline slowly, earlier for processing speed than for verbal reasoning. That adjustment is a theoretical model, not empirical age norms: it places the score against the young-adult reference, and does not claim to match the tables of a standardised test."],
+    ["What this test is not","No normative sample was collected, no test-retest reliability was measured, and item difficulties were not estimated from real responses. The correlation between subtests is assumed (0.60) to compute the composite error. Results stay on your device: no server, nothing sent. For a number that really matters, see a psychologist."]
+  ]
+},
+ar: {
+  code:"ar", dir:"rtl",
+  langLead:"Choisissez la langue · Choose your language · اختر اللغة",
+  langFine:"الاختبار متوفر بثلاث لغات. فقرات الاستدلال اللفظي كُتبت لكل لغة على حدة، ولم تُترجم كلمة بكلمة.",
+  inTitle:"تقدير نسبة الذكاء",
+  inLead:"خمسة اختبارات فرعية، من 20 إلى 25 دقيقة تقريباً. كل اختبار يقيس قدرة مختلفة، والنتيجة النهائية تجمع الخمسة.",
+  inList:[
+    "الاستدلال المائع — 12 مصفوفة، 8 دقائق",
+    "الاستدلال اللفظي — 12 فقرة، 5 دقائق",
+    "الاستدلال العددي — 12 فقرة، 6 دقائق",
+    "الذاكرة العاملة — تكرار الأرقام للأمام والخلف، بدون وقت محدد",
+    "سرعة المعالجة — 60 ثانية محسوبة"
+  ],
+  inNote:"تُحسب النتيجة كما في اختبار مُعايَر: صعوبة لكل فقرة، درجة معيارية لكل اختبار فرعي، ونسبة ذكاء انحرافية (المتوسط 100 والانحراف المعياري 15) مع مجال ثقة. المعاملات مثبتة مسبقاً ولم تُقدَّر من عيّنة حقيقية، فاقرأ طريقة الحساب قبل أن تستنتج شيئاً عن نفسك.",
+  lblAge:"العمر (بالسنوات)",
+  lblName:"الاسم (اختياري)",
+  inAgeHint:"يُستخدم العمر لتعديل المعايير: النتائج المتوقعة تتغير مع العمر، خاصة قبل سن العشرين.",
+  inErrAge:"أدخل عمراً بين 10 و90 سنة.",
+  btnStart:"ابدأ",
+  brStep:"الاختبار الفرعي {n} من {t}",
+  brName:"",
+  brTime:"المدة: {t}",
+  brNoTime:"بدون حدّ زمني",
+  brNote:"أجب بدون مساعدة وبدون آلة حاسبة وبدون البحث في الإنترنت، وإلا فقدت النتيجة معناها.",
+  btnBegin:"ابدأ الاختبار الفرعي",
+  itemCount:"الفقرة {n} من {t}",
+  btnSkip:"تخطٍّ",
+  sub1:"الاستدلال المائع",
+  sub1d:"أكمل المصفوفة: اعثر على الشكل المفقود في الخانة الفارغة.",
+  sub2:"الاستدلال اللفظي",
+  sub2d:"تناظرات وكلمة غريبة: اختر الجواب الذي يكمل النمط أو لا ينتمي إليه.",
+  sub3:"الاستدلال العددي",
+  sub3d:"متتاليات عددية ومسائل حسابية قصيرة.",
+  sub4:"الذاكرة العاملة",
+  sub4d:"تظهر الأرقام واحداً بعد الآخر. أعدها بالترتيب، ثم بالعكس.",
+  sub5:"سرعة المعالجة",
+  sub5d:"يظهر رمز: اضغط الرقم المقابل له في المفتاح بأسرع ما يمكن.",
+  spanFwd:"أعد الأرقام بالترتيب نفسه.",
+  spanBwd:"أعد الأرقام بالعكس (من الأخير إلى الأول).",
+  spanShow:"انظر…",
+  spanNow:"دورك:",
+  spanPh:"الأرقام",
+  spanOk:"تأكيد",
+  spanLeft:"{s} ث",
+  speedLeft:"{s} ث",
+  speedQ:"أي رقم يقابل هذا الرمز؟",
+  raw1:"صحيحة / 12",
+  raw2:"صحيحة / 12",
+  raw3:"صحيحة / 12",
+  raw4:"مدى",
+  raw5:"في 60 ثانية",
+  resLabel:"نسبة الذكاء المقدّرة",
+  resCI:"مجال الثقة 90٪: من {lo} إلى {hi}",
+  resPct:"المئين {p} في مجموعة العمر المرجعية",
+  resSubTitle:"التفصيل حسب الاختبار",
+  thSub:"الاختبار",
+  thRaw:"الخام",
+  thSS:"الدرجة المعيارية",
+  thCI:"مجال 90٪",
+  resSubNote:"الدرجات المعيارية: المتوسط 10 والانحراف المعياري 3. كل درجة تحدد قدرة واحدة على حدة، وتفاوت الملف أمر شائع وليس خطأ في القياس.",
+  resHonTitle:"اقرأ هذا قبل أن تصدّق الرقم",
+  resHon:"هذه النتيجة تقدير وليست تشخيصاً. الاختبار ذاتي التطبيق، وصعوبة الفقرات حُدّدت مسبقاً ولم تُقدَّر من عيّنة ممثِّلة، وليست له مصادقة إكلينيكية. التقييم الحقيقي يقوم به أخصائي نفسي ويستغرق ساعات. خُذ مجال الثقة بجدية وخُذ الرقم المفرد بحذر.",
+  band1:"مرتفع جداً",
+  band2:"مرتفع",
+  band3:"فوق المتوسط",
+  band4:"متوسط",
+  band5:"دون المتوسط",
+  band6:"حدّي",
+  band7:"منخفض جداً",
+  btnAgain:"أعد الاختبار",
+  btnHist:"السجل",
+  btnMethod:"الطريقة",
+  hiTitle:"نتائجك",
+  hiNote:"محفوظة في هذا الجهاز فقط، داخل المتصفح. لا يُرسل شيء إلى أي مكان.",
+  hiEmpty:"لا توجد نتيجة محفوظة بعد.",
+  btnHiBack:"رجوع",
+  btnHiClear:"امسح السجل",
+  hiCleared:"تم مسح السجل.",
+  timeUp:"انتهى الوقت",
+  method:[
+    ["البنية","خمسة اختبارات فرعية، كل واحد يقيس قدرة مستقلة: الاستدلال المائع (مصفوفات)، الاستدلال اللفظي (تناظرات وكلمة غريبة)، الاستدلال العددي (متتاليات ومسائل)، الذاكرة العاملة (تكرار للأمام والخلف)، وسرعة المعالجة (مطابقة رموز موقوتة). فقرات كل اختبار مرتبة من الأسهل إلى الأصعب."],
+    ["طريقة الحساب","لكل فقرة صعوبة على مقياس لوجستي (لوغيت)، محددة مسبقاً عند صياغة الفقرة. تُعالَج الأجوبة بنموذج لوجستي بمعاملين (2PL)، وتُقدَّر القدرة بمتوسط التوزيع البعدي (EAP) على شبكة من -4 إلى +4 مع توزيع طبيعي معياري كتوزيع قبلي. الانحراف المعياري للتوزيع البعدي يعطي الخطأ المعياري الشرطي لكل اختبار فرعي، وهو ما ينتج مجال الثقة بدل رقم واحد."],
+    ["التركيب والنسبة","الدرجة المعيارية لكل اختبار فرعي تساوي 10 + 3 × القدرة (المتوسط 10 والانحراف المعياري 3). تُجمع القدرات الخمس بأوزان تعكس تشبّعها بالعامل العام (المائع 0.30، اللفظي 0.25، العددي 0.20، الذاكرة 0.15، السرعة 0.10)، ثم تُوضع على المقياس الانحرافي: المتوسط 100 والانحراف المعياري 15. الخطأ المعياري للنسبة يجمع أخطاء الاختبارات الفرعية، ومجال 90٪ يساوي ±1.645 من الخطأ المعياري."],
+    ["العمر","العمر المُدخل يعدّل المعايير عبر منحنى نمو مؤقت: النتيجة المتوقعة ترتفع حتى نحو العشرين ثم تنخفض ببطء، وأسرع في سرعة المعالجة منها في الاستدلال اللفظي. هذا التعديل نموذج نظري وليس معايير عمرية تجريبية: يضع النتيجة مقابل الشاب البالغ المرجعي، ولا يدّعي مطابقة جداول اختبار مُعايَر."],
+    ["ما ليس هذا الاختبار","لم تُجمع أي عيّنة معيارية، ولم تُقس موثوقية الإعادة، ولم تُقدَّر صعوبة الفقرات من أجوبة حقيقية. الارتباط بين الاختبارات الفرعية مفترض (0.60) لحساب خطأ النسبة المركبة. النتائج تبقى في جهازك: لا خادم ولا إرسال. أما الرقم الذي يهم فعلاً فمكانه عند أخصائي نفسي."]
+  ]
+}
+};
+</script>
+<script>
+/* ============================================================
+   Visual items: shape rendering + 12 matrix items.
+   A matrix item is a set of attribute rules; the ninth cell is
+   the answer, and the distractors are the answer with exactly
+   one attribute broken. Every attribute is determined by the
+   rules, so every broken attribute is unambiguously wrong.
+   ============================================================ */
+const POS = {
+  1:[[50,50]],
+  2:[[33,50],[67,50]],
+  3:[[50,28],[28,70],[72,70]],
+  4:[[31,31],[69,31],[31,69],[69,69]],
+  5:[[31,31],[69,31],[50,50],[31,69],[69,69]]
+};
+function hexPts(r){
+  let p=[];
+  for(let i=0;i<6;i++){const a=(i*60-90)*Math.PI/180;p.push((r*Math.cos(a)).toFixed(1)+','+(r*Math.sin(a)).toFixed(1));}
+  return p.join(' ');
+}
+function starPts(r){
+  let p=[];
+  for(let i=0;i<10;i++){const a=(i*36-90)*Math.PI/180;const rr=i%2?r*0.45:r;
+    p.push((rr*Math.cos(a)).toFixed(1)+','+(rr*Math.sin(a)).toFixed(1));}
+  return p.join(' ');
+}
+function svgShape(sp,cx,cy,r){
+  let body='';
+  if(sp.s==='circle') body=`<circle cx="0" cy="0" r="${r}"/>`;
+  else if(sp.s==='square') body=`<rect x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" rx="2"/>`;
+  else if(sp.s==='triangle') body=`<polygon points="0,${-r} ${(r*0.92).toFixed(1)},${(r*0.75).toFixed(1)} ${(-r*0.92).toFixed(1)},${(r*0.75).toFixed(1)}"/>`;
+  else if(sp.s==='diamond') body=`<polygon points="0,${-r} ${r},0 0,${r} ${-r},0"/>`;
+  else if(sp.s==='hex') body=`<polygon points="${hexPts(r)}"/>`;
+  else body=`<polygon points="${starPts(r)}"/>`;
+  const fill = sp.f==='outline' ? 'none' : 'var(--ink)';
+  const op = sp.f==='light' ? '0.3' : '1';
+  const stroke = sp.f==='outline' ? 'var(--ink)' : 'none';
+  const sw = sp.f==='outline' ? 3 : 0;
+  return `<g transform="translate(${cx},${cy}) rotate(${sp.r||0})" fill="${fill}" fill-opacity="${op}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round">${body}</g>`;
+}
+function svgCell(sp){
+  const n = Math.max(1,Math.min(5,sp.n||1));
+  const pts = POS[n];
+  const base = n===1?16:n===2?13:n===3?12:10.5;
+  const r = base*(sp.z||1);
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">${pts.map(p=>svgShape(sp,p[0],p[1],r)).join('')}</svg>`;
+}
+/* rotation is invisible on these, so they must not count as a difference */
+function rotVisible(s){ return s==='triangle'||s==='star'||s==='hex'; }
+function vkey(sp){
+  return [sp.s, sp.n, sp.f, rotVisible(sp.s)?(sp.r||0):0, Math.round((sp.z||1)*100)].join('|');
+}
+const SHAPES_ORDER = ['circle','square','triangle','diamond','star','hex'];
+const FILLS_ORDER  = ['solid','light','outline'];
+function nextShape(s){ return SHAPES_ORDER[(SHAPES_ORDER.indexOf(s)+1)%SHAPES_ORDER.length]; }
+function nextFill(f){ return FILLS_ORDER[(FILLS_ORDER.indexOf(f)+1)%FILLS_ORDER.length]; }
+
+const MATRICES = [
+  {b:-2.4, s:function(){return 'circle';},  n:function(r,c){return c+1;}, f:function(){return 'solid';}},
+  {b:-2.0, s:function(r){return ['circle','square','triangle'][r];}, n:function(r,c){return c+1;}, f:function(){return 'solid';}},
+  {b:-1.6, s:function(){return 'square';},  n:function(){return 2;}, f:function(r,c){return FILLS_ORDER[c];}},
+  {b:-1.2, s:function(){return 'triangle';},n:function(){return 1;}, f:function(){return 'solid';}, r:function(r,c){return c*90;}},
+  {b:-0.8, s:function(r,c){return ['circle','square','triangle'][(r+c)%3];}, n:function(){return 1;}, f:function(){return 'solid';}},
+  {b:-0.4, s:function(){return 'star';},    n:function(r,c){return c+1;}, f:function(r){return FILLS_ORDER[r];}},
+  {b: 0.0, s:function(){return 'square';},  n:function(r,c){return r+c+1;}, f:function(){return 'solid';}},
+  {b: 0.5, s:function(r,c){return ['circle','triangle','star'][c];}, n:function(r,c){return 1+((r+c)%2);}, f:function(r){return ['light','solid','outline'][r];}},
+  {b: 1.0, s:function(r){return ['triangle','star','hex'][r];}, n:function(){return 1;}, f:function(){return 'solid';}, r:function(r,c){return c*90;}},
+  {b: 1.5, s:function(){return 'hex';},     n:function(r,c){return 3-c;}, f:function(r,c){return FILLS_ORDER[(r+c)%3];}, z:function(r){return 0.7+0.3*r;}},
+  {b: 1.9, s:function(r,c){return ['circle','square','hex'][c];}, n:function(r,c){return (r+c)%2===0?1:3;}, f:function(r){return r===2?'outline':'solid';}},
+  {b: 2.4, s:function(r,c){return ['circle','triangle','star'][(r+c)%3];}, n:function(r,c){return c+1;}, f:function(r,c){return FILLS_ORDER[(r*2+c)%3];}}
+];
+
+function matrixCell(item,r,c){
+  return {
+    s:item.s(r,c),
+    n:item.n(r,c),
+    f:item.f(r,c),
+    r:item.r?item.r(r,c):0,
+    z:item.z?item.z(r,c):1
+  };
+}
+/* Build the 8 visible cells, the answer, and 4 one-attribute-broken distractors. */
+function buildMatrix(item){
+  const cells=[];
+  for(let r=0;r<3;r++) for(let c=0;c<3;c++){
+    if(r===2&&c===2) continue;
+    cells.push(matrixCell(item,r,c));
+  }
+  const ans = matrixCell(item,2,2);
+  /* prefer breaking attributes that actually vary across the grid */
+  const all = cells.concat([ans]);
+  const varies = a => all.some(x => x[a] !== ans[a]);
+  const attrs = ['n','f','s','r','z'].filter(a=>varies(a)).concat(['n','f','s','r','z'].filter(a=>!varies(a)));
+  const opts=[], seen={};
+  seen[vkey(ans)]=1;
+  for(const a of attrs){
+    if(opts.length>=4) break;
+    const cand = {s:ans.s,n:ans.n,f:ans.f,r:ans.r,z:ans.z};
+    if(a==='n') cand.n = ans.n===1?2:(ans.n===2?3:ans.n-1);
+    else if(a==='f') cand.f = nextFill(ans.f);
+    else if(a==='s') cand.s = nextShape(ans.s);
+    else if(a==='r') cand.r = ((ans.r||0)+90)%360;
+    else cand.z = (ans.z||1)>0.95 ? 0.65 : 1.15;
+    const k = vkey(cand);
+    if(seen[k]) continue;
+    seen[k]=1; opts.push(cand);
+  }
+  const answerIndex = Math.floor(Math.random()*opts.length);
+  const ordered = opts.slice();
+  const ansSpec = {s:ans.s,n:ans.n,f:ans.f,r:ans.r,z:ans.z};
+  ordered.splice(answerIndex,0,ansSpec);
+  return {cells:cells, options:ordered.slice(0,5), answerIndex:answerIndex, answer:ansSpec};
+}
+</script>
+<script>
+/* ============================================================
+   Verbal reasoning: 12 items, written separately in each language.
+   These are not translations of one another. Each language set is
+   authored on its own with the same slot difficulties, so the item
+   logic is native to the language rather than carried over from it.
+   Difficulty values are shared by slot, a priori.
+   ============================================================ */
+const VERBAL = [
+  {b:-2.2,
+   fr:{q:"Chaud est à Froid ce que Grand est à ?", o:["Petit","Large","Énorme","Haut"], a:0},
+   en:{q:"Begin is to End as Open is to ?", o:["Close","Wide","Door","Enter"], a:0},
+   ar:{q:"البداية بالنسبة إلى النهاية مثل الفتح بالنسبة إلى؟", o:["الإغلاق","الباب","الدخول","الاتساع"], a:0}},
+  {b:-1.9,
+   fr:{q:"Quel mot ne va pas avec les autres ?", o:["Chat","Chien","Table","Cheval"], a:2},
+   en:{q:"Which word does not belong?", o:["Knife","Spoon","Fork","Plate"], a:3},
+   ar:{q:"أي كلمة لا تنتمي إلى الباقي؟", o:["سكين","ملعقة","شوكة","طبق"], a:3}},
+  {b:-1.5,
+   fr:{q:"Plume est à Oiseau ce que Écaille est à ?", o:["Poisson","Chien","Arbre","Pierre"], a:0},
+   en:{q:"Fin is to Fish as Feather is to ?", o:["Bird","Nest","Sky","Egg"], a:0},
+   ar:{q:"الريش بالنسبة إلى الطائر مثل الزعنفة بالنسبة إلى؟", o:["السمكة","الماء","العش","البيضة"], a:0}},
+  {b:-1.1,
+   fr:{q:"Roue est à Voiture ce que Aile est à ?", o:["Route","Avion","Moteur","Vélo"], a:1},
+   en:{q:"Page is to Book as Brick is to ?", o:["Cement","Roof","Wall","Garden"], a:2},
+   ar:{q:"الصفحة بالنسبة إلى الكتاب مثل الطوبة بالنسبة إلى؟", o:["الإسمنت","السقف","الجدار","الحديقة"], a:2}},
+  {b:-0.7,
+   fr:{q:"Lequel n'appartient pas au groupe ?", o:["Rouge","Bleu","Vert","Rond"], a:3},
+   en:{q:"Which one does not belong?", o:["Copper","Iron","Gold","Granite"], a:3},
+   ar:{q:"أي واحد لا ينتمي إلى المجموعة؟", o:["النحاس","الحديد","الذهب","الجرانيت"], a:3}},
+  {b:-0.3,
+   fr:{q:"Livre est à Lire ce que Piano est à ?", o:["Écouter","Voir","Jouer","Peindre"], a:2},
+   en:{q:"Chef is to Kitchen as Pilot is to ?", o:["Cockpit","Airport","Ticket","Luggage"], a:0},
+   ar:{q:"الطبّاخ بالنسبة إلى المطبخ مثل الطيّار بالنسبة إلى؟", o:["قمرة القيادة","المطار","التذكرة","الحقيبة"], a:0}},
+  {b:0.2,
+   fr:{q:"Chirurgien est à Scalpel ce que Menuisier est à ?", o:["Bois","Marteau","Atelier","Clou"], a:1},
+   en:{q:"Battery is to Torch as Fuel is to ?", o:["Road","Engine","Driver","Garage"], a:1},
+   ar:{q:"البطارية بالنسبة إلى المصباح مثل الوقود بالنسبة إلى؟", o:["الطريق","المحرّك","السائق","المرآب"], a:1}},
+  {b:0.6,
+   fr:{q:"Lequel n'appartient pas au groupe ?", o:["Seine","Loire","Rhône","Alpes"], a:3},
+   en:{q:"Which one does not belong?", o:["Tulip","Rose","Oak","Daisy"], a:2},
+   ar:{q:"أي واحد لا ينتمي إلى المجموعة؟", o:["التوليب","الورد","البلوط","الأقحوان"], a:2}},
+  {b:1.0,
+   fr:{q:"Sceptique est à Convaincu ce que Hésitant est à ?", o:["Décidé","Lent","Prudent","Incertain"], a:0},
+   en:{q:"Frugal is to Extravagant as Cautious is to ?", o:["Reckless","Careful","Slow","Quiet"], a:0},
+   ar:{q:"المقتصد بالنسبة إلى المبذّر مثل الحذر بالنسبة إلى؟", o:["المتهوّر","الحكيم","البطيء","الهادئ"], a:0}},
+  {b:1.4,
+   fr:{q:"Lequel n'appartient pas au groupe ?", o:["Boussole","Baromètre","Sextant","Astrolabe"], a:1},
+   en:{q:"Which one does not belong?", o:["Sonnet","Haiku","Limerick","Novel"], a:3},
+   ar:{q:"أي واحد لا ينتمي إلى المجموعة؟", o:["السونيتة","الهايكو","الموشّحة","الرواية"], a:3}},
+  {b:1.8,
+   fr:{q:"Éphémère est à Durée ce que Superficiel est à ?", o:["Surface","Apparence","Profondeur","Détail"], a:2},
+   en:{q:"Transparent is to Opacity as Audible is to ?", o:["Sound","Volume","Silence","Noise"], a:2},
+   ar:{q:"الشفاف بالنسبة إلى العتامة مثل المسموع بالنسبة إلى؟", o:["الصوت","الشدّة","الصمت","الضجيج"], a:2}},
+  {b:2.2,
+   fr:{q:"Pléthore est à Manque ce que Louange est à ?", o:["Éloge","Critique","Silence","Respect"], a:1},
+   en:{q:"Obscure is to Clarity as Redundant is to ?", o:["Repetition","Necessity","Abundance","Brevity"], a:1},
+   ar:{q:"الغموض بالنسبة إلى الوضوح مثل الحشو بالنسبة إلى؟", o:["التكرار","الإيجاز","الوفرة","الإسهاب"], a:1}}
+];
+
+/* ============================================================
+   Numerical reasoning: 12 items. Sequences are the same numbers in
+   every language (digits stay Western, isolated from RTL); word
+   problems are written per language with local currency.
+   ============================================================ */
+const NUMERICAL = [
+  {b:-2.2, t:'seq',
+   fr:{q:"2, 4, 6, 8, ?", o:["9","10","12","11"], a:1},
+   en:{q:"2, 4, 6, 8, ?", o:["9","10","12","11"], a:1},
+   ar:{q:"2, 4, 6, 8, ?", o:["9","10","12","11"], a:1}},
+  {b:-1.8, t:'seq',
+   fr:{q:"3, 6, 12, 24, ?", o:["36","48","42","30"], a:1},
+   en:{q:"3, 6, 12, 24, ?", o:["36","48","42","30"], a:1},
+   ar:{q:"3, 6, 12, 24, ?", o:["36","48","42","30"], a:1}},
+  {b:-1.4, t:'seq',
+   fr:{q:"1, 4, 9, 16, ?", o:["20","24","25","36"], a:2},
+   en:{q:"1, 4, 9, 16, ?", o:["20","24","25","36"], a:2},
+   ar:{q:"1, 4, 9, 16, ?", o:["20","24","25","36"], a:2}},
+  {b:-1.0, t:'seq',
+   fr:{q:"20, 17, 14, 11, ?", o:["8","9","7","10"], a:0},
+   en:{q:"20, 17, 14, 11, ?", o:["8","9","7","10"], a:0},
+   ar:{q:"20, 17, 14, 11, ?", o:["8","9","7","10"], a:0}},
+  {b:-0.6, t:'word',
+   fr:{q:"Un livre coûte 12 €. Combien coûtent 4 livres ?", o:["36 €","44 €","48 €","52 €"], a:2},
+   en:{q:"A book costs $12. How much do 4 books cost?", o:["$36","$44","$48","$52"], a:2},
+   ar:{q:"كتاب ثمنه 12 درهماً. كم ثمن أربعة كتب؟", o:["36 درهماً","44 درهماً","48 درهماً","52 درهماً"], a:2}},
+  {b:-0.2, t:'seq',
+   fr:{q:"2, 3, 5, 8, 12, ?", o:["15","16","17","18"], a:2},
+   en:{q:"2, 3, 5, 8, 12, ?", o:["15","16","17","18"], a:2},
+   ar:{q:"2, 3, 5, 8, 12, ?", o:["15","16","17","18"], a:2}},
+  {b:0.2, t:'seq',
+   fr:{q:"1, 1, 2, 3, 5, 8, ?", o:["11","12","13","14"], a:2},
+   en:{q:"1, 1, 2, 3, 5, 8, ?", o:["11","12","13","14"], a:2},
+   ar:{q:"1, 1, 2, 3, 5, 8, ?", o:["11","12","13","14"], a:2}},
+  {b:0.6, t:'word',
+   fr:{q:"Un train parcourt 180 km en 2 heures. Quelle est sa vitesse moyenne ?", o:["80 km/h","90 km/h","100 km/h","120 km/h"], a:1},
+   en:{q:"A train covers 180 km in 2 hours. What is its average speed?", o:["80 km/h","90 km/h","100 km/h","120 km/h"], a:1},
+   ar:{q:"يقطع قطار 180 كم في ساعتين. ما سرعته المتوسطة؟", o:["80 كم/س","90 كم/س","100 كم/س","120 كم/س"], a:1}},
+  {b:1.0, t:'seq',
+   fr:{q:"3, 7, 15, 31, ?", o:["47","55","63","127"], a:2},
+   en:{q:"3, 7, 15, 31, ?", o:["47","55","63","127"], a:2},
+   ar:{q:"3, 7, 15, 31, ?", o:["47","55","63","127"], a:2}},
+  {b:1.4, t:'word',
+   fr:{q:"Cinq ouvriers font un travail en 12 jours. Combien de jours pour 15 ouvriers au même rythme ?", o:["3 jours","4 jours","6 jours","8 jours"], a:1},
+   en:{q:"Five workers finish a job in 12 days. How long do 15 workers take at the same rate?", o:["3 days","4 days","6 days","8 days"], a:1},
+   ar:{q:"ينجز خمسة عمّال عملاً في 12 يوماً. كم يوماً يحتاج 15 عاملاً بالمعدل نفسه؟", o:["3 أيام","4 أيام","6 أيام","8 أيام"], a:1}},
+  {b:1.8, t:'seq',
+   fr:{q:"2, 6, 12, 20, 30, ?", o:["40","42","44","56"], a:1},
+   en:{q:"2, 6, 12, 20, 30, ?", o:["40","42","44","56"], a:1},
+   ar:{q:"2, 6, 12, 20, 30, ?", o:["40","42","44","56"], a:1}},
+  {b:2.2, t:'word',
+   fr:{q:"Un article coûte 80 € après une remise de 20 %. Quel était son prix avant la remise ?", o:["96 €","100 €","104 €","120 €"], a:1},
+   en:{q:"An item costs $80 after a 20% discount. What was the original price?", o:["$96","$100","$104","$120"], a:1},
+   ar:{q:"ثمن سلعة 80 درهماً بعد خصم 20٪. ما ثمنها قبل الخصم؟", o:["96 درهماً","100 درهم","104 دراهم","120 درهماً"], a:1}}
+];
+
+/* processing speed: five symbols mapped to digits 1-5 */
+const SPEED_SYMBOLS = [
+  {s:'circle',  d:1},
+  {s:'triangle',d:2},
+  {s:'square',  d:3},
+  {s:'star',    d:4},
+  {s:'hex',     d:5}
+];
+</script>
+<script>
+/* ============================================================
+   Scoring engine.
+
+   1. Every item carries an a priori difficulty on a logistic scale.
+   2. Ability per subtest = EAP over a posterior grid (2PL, standard
+      normal prior). The posterior SD is the conditional standard
+      error, so the confidence interval comes from the model rather
+      than from a fixed reliability guess.
+   3. Subtest standard scores: 10 + 3 * theta.
+   4. Composite: weighted mean of abilities, standardised with an
+      assumed inter-subtest correlation, then deviation IQ.
+   ============================================================ */
+const SUBTESTS = [
+  {key:'fluid',   name:'sub1', desc:'sub1d', kind:'matrix', limit:480, weight:0.30},
+  {key:'verbal',  name:'sub2', desc:'sub2d', kind:'verbal', limit:300, weight:0.25},
+  {key:'numeric', name:'sub3', desc:'sub3d', kind:'numeric',limit:360, weight:0.20},
+  {key:'wm',      name:'sub4', desc:'sub4d', kind:'span',   limit:0,   weight:0.15},
+  {key:'speed',   name:'sub5', desc:'sub5d', kind:'speed',  limit:60,  weight:0.10}
+];
+
+const GRID = (function(){ const g=[]; for(let t=-4;t<=4.0001;t+=0.05) g.push(Math.round(t*100)/100); return g; })();
+
+function eap(items, resp){
+  if(!items.length) return {theta:0, se:1, info:0};
+  const lp = GRID.map(function(theta){
+    let v = -0.5*theta*theta;
+    for(let i=0;i<items.length;i++){
+      const a = items[i].a || 1;
+      let p = 1/(1+Math.exp(-a*(theta-items[i].b)));
+      p = Math.min(0.995, Math.max(0.005, p));
+      v += resp[i] ? Math.log(p) : Math.log(1-p);
+    }
+    return v;
+  });
+  const mx = Math.max.apply(null, lp);
+  const w = lp.map(function(v){ return Math.exp(v-mx); });
+  const sum = w.reduce(function(a,b){return a+b;},0);
+  const post = w.map(function(v){ return v/sum; });
+  let mean = 0, varr = 0;
+  for(let i=0;i<GRID.length;i++) mean += post[i]*GRID[i];
+  for(let i=0;i<GRID.length;i++) varr += post[i]*(GRID[i]-mean)*(GRID[i]-mean);
+  return {theta:mean, se:Math.sqrt(varr), info:sum};
+}
+
+/* provisional developmental model: expected ability by age */
+const AGE_MODEL = {
+  m: function(a){ return 1/(1+Math.exp(-(a-13)/3.5)); },
+  ref: 20,
+  amp: {fluid:1.00, verbal:0.85, numeric:0.80, wm:0.90, speed:0.95},
+  decline: {
+    fluid: function(a){ return a>30 ? -0.006*(a-30) : 0; },
+    speed: function(a){ return a>25 ? -0.010*(a-25) : 0; }
+  }
+};
+function ageMean(key, age){
+  const a = Math.max(10, Math.min(90, age));
+  const amp = AGE_MODEL.amp[key] || 0.9;
+  const dec = (AGE_MODEL.decline[key] || function(){return 0;})(a);
+  return amp*(AGE_MODEL.m(a) - AGE_MODEL.m(AGE_MODEL.ref)) + dec;
+}
+
+const RHO = 0.60;          /* assumed inter-subtest correlation */
+const SPEED_MEAN = 24;     /* a priori: correct answers in 60 s at theta 0 */
+const SPEED_SD   = 6.5;
+const SPEED_SE   = 0.45;
+
+function erf(x){
+  const s = x<0 ? -1 : 1; x = Math.abs(x);
+  const a1=0.254829592,a2=-0.284496736,a3=1.421413741,a4=-1.453152027,a5=1.061405429,p=0.3275911;
+  const t = 1/(1+p*x);
+  const y = 1-(((((a5*t+a4)*t)+a3)*t+a2)*t+a1)*t*Math.exp(-x*x);
+  return s*y;
+}
+function cdf(z){ return 0.5*(1+erf(z/Math.SQRT2)); }
+function bandOf(iq){
+  if(iq>=130) return 1; if(iq>=120) return 2; if(iq>=110) return 3;
+  if(iq>=90) return 4;  if(iq>=80) return 5;  if(iq>=70) return 6; return 7;
+}
+
+/* turn one subtest's raw material into theta + standard score */
+function subScore(key, items, resp){
+  const r = eap(items, resp);
+  /* the instrument has a ceiling and a floor: clamp at +-3 logits */
+  const th = Math.max(-3, Math.min(3, r.theta));
+  const ss = 10 + 3*th;
+  return {
+    key: key,
+    theta: th,
+    se: r.se,
+    ss: ss,
+    ssLo: 10 + 3*(th - 1.645*r.se),
+    ssHi: 10 + 3*(th + 1.645*r.se),
+    raw: resp.reduce(function(a,b){return a+b;},0)
+  };
+}
+
+function scoreAll(answers, age){
+  const subs = [];
+  const f = answers.fluid || [];
+  subs.push(subScore('fluid', MATRICES.map(function(m){return {b:m.b,a:1};}), f));
+  const v = answers.verbal || [];
+  subs.push(subScore('verbal', VERBAL.map(function(m){return {b:m.b,a:1};}), v));
+  const n = answers.numeric || [];
+  subs.push(subScore('numeric', NUMERICAL.map(function(m){return {b:m.b,a:1};}), n));
+  const wm = answers.wm || [];
+  subs.push(subScore('wm', wm.map(function(t){return {b:t.b,a:1};}), wm.map(function(t){return t.u;})));
+
+  /* processing speed: count-based, a priori calibration */
+  const sp = answers.speed || {correct:0};
+  const spTheta = Math.max(-3, Math.min(3, (sp.correct - SPEED_MEAN)/SPEED_SD));
+  subs.push({
+    key:'speed', theta:spTheta, se:SPEED_SE,
+    ss: 10 + 3*spTheta,
+    ssLo: 10 + 3*(spTheta - 1.645*SPEED_SE),
+    ssHi: 10 + 3*(spTheta + 1.645*SPEED_SE),
+    raw: sp.correct
+  });
+
+  /* composite */
+  let Wsum = 0;
+  subs.forEach(function(s){
+    const d = SUBTESTS.filter(function(x){return x.key===s.key;})[0];
+    s.weight = d ? d.weight : 0.2;
+    Wsum += s.weight;
+  });
+  let sumW2 = 0, C = 0, varErr = 0;
+  subs.forEach(function(s){
+    const w = s.weight/Wsum;
+    sumW2 += w*w;
+    C += w*(s.theta - ageMean(s.key, age));
+    varErr += w*w*s.se*s.se;
+  });
+  const sdC = Math.sqrt(RHO + (1-RHO)*sumW2);
+  const z = C/sdC;
+  const seZ = Math.sqrt(varErr)/sdC;
+  const iq = 100 + 15*z;
+  const seIQ = 15*seZ;
+  return {
+    subs: subs,
+    iq: iq,
+    se: seIQ,
+    lo: iq - 1.645*seIQ,
+    hi: iq + 1.645*seIQ,
+    z: z,
+    pct: Math.max(1, Math.min(99, Math.round(cdf(z)*100))),
+    band: bandOf(iq),
+    age: age
+  };
+}
+</script>
+<script>
+(function(){
+'use strict';
+const LS_KEY = 'iqtest.v1.history';
+const LS_PREF = 'iqtest.v1.pref';
+const $ = function(id){ return document.getElementById(id); };
+const state = {
+  lang:'fr', age:null, name:'',
+  si:0, mi:0,
+  answers:{fluid:[], verbal:[], numeric:[], wm:[], wmSpan:null, speed:{correct:0,total:0}},
+  matrixData:[], timerId:null, remain:0, span:null, speed:null, result:null
+};
+const SCREENS = ['s-lang','s-intro','s-brief','s-item','s-results','s-history','s-method'];
+
+function t(k, vars){
+  let s = (I18N[state.lang] && I18N[state.lang][k]);
+  if(s === undefined) s = I18N.fr[k];
+  if(typeof s !== 'string') return '';
+  if(vars) Object.keys(vars).forEach(function(v){ s = s.split('{'+v+'}').join(vars[v]); });
+  return s;
+}
+function letters(){ return state.lang==='ar' ? ['أ','ب','ج','د','هـ'] : ['A','B','C','D','E']; }
+function fmtTime(s){ const m=Math.floor(s/60), r=s%60; return m>0 ? (m+':'+(r<10?'0':'')+r) : (r+' s'); }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const x=a[i]; a[i]=a[j]; a[j]=x; } return a; }
+function show(id){ SCREENS.forEach(function(s){ $(s).hidden = (s!==id); }); window.scrollTo(0,0); }
+function subDef(k){ return SUBTESTS.filter(function(x){ return x.key===k; })[0]; }
+
+/* ---------------- language ---------------- */
+function applyLang(lang){
+  state.lang = lang;
+  const L = I18N[lang];
+  document.documentElement.lang = L.code;
+  document.documentElement.dir = L.dir;
+  $('langFine').textContent = L.langFine;
+  $('inTitle').textContent = L.inTitle;
+  $('inLead').textContent = L.inLead;
+  $('inList').innerHTML = L.inList.map(function(x){ return '<li>'+x+'</li>'; }).join('');
+  $('inNote').textContent = L.inNote;
+  $('lblAge').textContent = L.lblAge;
+  $('lblName').textContent = L.lblName;
+  $('inAgeHint').textContent = L.inAgeHint;
+  $('btnStart').textContent = L.btnStart;
+  $('btnBegin').textContent = L.btnBegin;
+  $('btnSkip').textContent = L.btnSkip;
+  $('btnAgain').textContent = L.btnAgain;
+  $('btnHist').textContent = L.btnHist;
+  $('btnMethod').textContent = L.btnMethod;
+  $('btnHiBack').textContent = L.btnHiBack;
+  $('btnHiClear').textContent = L.btnHiClear;
+  $('btnMeBack').textContent = L.btnHiBack;
+  $('resLabel').textContent = L.resLabel;
+  $('resHonTitle').textContent = L.resHonTitle;
+  $('resHon').textContent = L.resHon;
+  $('resSubNote').textContent = L.resSubNote;
+  $('resSubTitle').textContent = L.resSubTitle;
+  $('thSub').textContent = L.thSub;
+  $('thRaw').textContent = L.thRaw;
+  $('thSS').textContent = L.thSS;
+  $('thCI').textContent = L.thCI;
+  try{
+    const p = JSON.parse(localStorage.getItem(LS_PREF)||'{}');
+    if(p.age) $('inAge').value = p.age;
+    if(p.name) $('inName').value = p.name;
+  }catch(e){}
+}
+
+/* ---------------- timer ---------------- */
+function paintTimer(){
+  const p = $('itemTimer');
+  p.textContent = fmtTime(Math.max(0, state.remain));
+  p.className = 'pill' + (state.remain<=30 ? ' warn' : '');
+}
+function stopTimer(){ if(state.timerId){ clearInterval(state.timerId); state.timerId=null; } }
+function startTimer(sec, onEnd){
+  stopTimer();
+  state.remain = sec;
+  $('itemTimer').hidden = false;
+  paintTimer();
+  state.timerId = setInterval(function(){
+    state.remain--;
+    paintTimer();
+    if(state.remain<=0){ stopTimer(); onEnd(); }
+  }, 1000);
+}
+
+/* ---------------- session ---------------- */
+function startSession(){
+  state.si = 0;
+  state.answers = {fluid:[], verbal:[], numeric:[], wm:[], wmSpan:null, speed:{correct:0,total:0}};
+  state.matrixData = MATRICES.map(function(m){ return buildMatrix(m); });
+  try{ localStorage.setItem(LS_PREF, JSON.stringify({age:state.age, name:state.name})); }catch(e){}
+  renderBrief();
+}
+function renderBrief(){
+  const st = SUBTESTS[state.si];
+  $('brStep').textContent = t('brStep', {n:state.si+1, t:SUBTESTS.length});
+  $('brName').textContent = t(st.name);
+  $('brDesc').textContent = t(st.desc);
+  $('brMeta').textContent = st.limit ? t('brTime', {t:fmtTime(st.limit)}) : t('brNoTime');
+  $('brNote').textContent = t('brNote');
+  show('s-brief');
+}
+function beginSubtest(){
+  const st = SUBTESTS[state.si];
+  state.mi = 0;
+  $('itemSub').textContent = t(st.name);
+  $('itemTimer').hidden = true;
+  $('itemFoot').hidden = (st.kind!=='matrix' && st.kind!=='verbal' && st.kind!=='numeric');
+  show('s-item');
+  if(st.kind==='matrix'){ startTimer(st.limit, endSubtest); renderMatrix(); }
+  else if(st.kind==='verbal' || st.kind==='numeric'){ startTimer(st.limit, endSubtest); renderMcq(st.kind); }
+  else if(st.kind==='span'){ startSpan(); }
+  else { startSpeed(); }
+}
+function setProgress(done, total){
+  $('itemProg').style.width = Math.round(100*done/Math.max(1,total)) + '%';
+  $('itemCount').textContent = t('itemCount', {n:Math.min(done+1,total), t:total});
+}
+function bindOpts(cb){
+  const btns = $('itemBody').querySelectorAll('.opt');
+  Array.prototype.forEach.call(btns, function(b){
+    b.addEventListener('click', function(){
+      Array.prototype.forEach.call(btns, function(x){ x.disabled = true; });
+      cb(parseInt(b.getAttribute('data-i'),10));
+    });
+  });
+}
+function nextItem(){
+  const st = SUBTESTS[state.si];
+  state.mi++;
+  if(st.kind==='matrix'){
+    if(state.mi>=MATRICES.length) return endSubtest();
+    renderMatrix();
+  } else if(st.kind==='verbal'){
+    if(state.mi>=VERBAL.length) return endSubtest();
+    renderMcq('verbal');
+  } else if(st.kind==='numeric'){
+    if(state.mi>=NUMERICAL.length) return endSubtest();
+    renderMcq('numeric');
+  }
+}
+function endSubtest(){
+  stopTimer();
+  const st = SUBTESTS[state.si];
+  if(st.kind==='matrix') padAnswers(state.answers.fluid, MATRICES.length);
+  if(st.kind==='verbal') padAnswers(state.answers.verbal, VERBAL.length);
+  if(st.kind==='numeric') padAnswers(state.answers.numeric, NUMERICAL.length);
+  if(st.kind==='span' && state.span){
+    state.answers.wmSpan = {fwd:state.span.fwdBest, bwd:state.span.bwdBest};
+  }
+  state.si++;
+  if(state.si>=SUBTESTS.length) finish(); else renderBrief();
+}
+function padAnswers(arr, n){
+  for(let i=0;i<n;i++){ if(arr[i]!==1) arr[i]=0; }
+  arr.length = n;
+}
+
+/* ---------------- matrices ---------------- */
+function renderMatrix(){
+  const d = state.matrixData[state.mi];
+  setProgress(state.mi, MATRICES.length);
+  const cells = d.cells.map(function(c){ return '<div class="cell">'+svgCell(c)+'</div>'; }).join('');
+  const opts = d.options.map(function(c,i){
+    return '<button class="opt" type="button" data-i="'+i+'">'+svgCell(c)+'</button>';
+  }).join('');
+  $('itemBody').innerHTML = '<div class="mx">'+cells+'<div class="cell q">?</div></div><div class="mxopts">'+opts+'</div>';
+  bindOpts(function(i){
+    state.answers.fluid[state.mi] = (i===d.answerIndex) ? 1 : 0;
+    nextItem();
+  });
+}
+
+/* ---------------- verbal / numerical ---------------- */
+function renderMcq(kind){
+  const arr = (kind==='verbal') ? VERBAL : NUMERICAL;
+  const it = arr[state.mi];
+  const L = it[state.lang] || it.fr;
+  setProgress(state.mi, arr.length);
+  const qHtml = (it.t==='seq') ? '<span class="num">'+L.q+'</span>' : L.q;
+  const ls = letters();
+  const opts = L.o.map(function(o,i){
+    const body = (kind==='numeric') ? '<span class="num">'+o+'</span>' : o;
+    return '<button class="opt" type="button" data-i="'+i+'"><span class="k">'+ls[i]+'</span><span>'+body+'</span></button>';
+  }).join('');
+  $('itemBody').innerHTML = '<p class="qtext">'+qHtml+'</p><div class="opts">'+opts+'</div>';
+  bindOpts(function(i){
+    state.answers[kind][state.mi] = (i===L.a) ? 1 : 0;
+    nextItem();
+  });
+}
+
+/* ---------------- working memory span ---------------- */
+function makeDigits(n){
+  const pool = [1,2,3,4,5,6,7,8,9];
+  shuffle(pool);
+  return pool.slice(0,n);
+}
+function startSpan(){
+  const plan = [];
+  for(let lv=3; lv<=9; lv++) for(let k=0;k<2;k++) plan.push({fwd:true, level:lv, done:false, u:null, b:-2.2+0.8*(lv-3)});
+  for(let lv=2; lv<=8; lv++) for(let k=0;k<2;k++) plan.push({fwd:false, level:lv, done:false, u:null, b:-0.6+0.8*(lv-2)});
+  state.span = {plan:plan, dead:{}, fwdBest:0, bwdBest:0, cur:null, iv:null};
+  state.answers.wm = [];
+  nextSpan();
+}
+function nextSpan(){
+  const sp = state.span;
+  let trial = null;
+  for(let i=0;i<sp.plan.length;i++){
+    const x = sp.plan[i];
+    if(x.done) continue;
+    if(sp.dead[(x.fwd?'f':'b')+x.level]) continue;
+    trial = x; break;
+  }
+  if(!trial) return endSubtest();
+  sp.cur = trial;
+  const digits = makeDigits(trial.level);
+  sp.target = trial.fwd ? digits.join('') : digits.slice().reverse().join('');
+  const doneCount = sp.plan.filter(function(x){ return x.done; }).length;
+  setProgress(doneCount, sp.plan.length);
+  $('itemTimer').hidden = true;
+  $('itemBody').innerHTML = '<p class="qtext">'+t(trial.fwd?'spanFwd':'spanBwd')+'</p>'+
+    '<div class="digits" id="digitBox">'+t('spanShow')+'</div>';
+  let i = 0;
+  (function step(){
+    const box = $('digitBox');
+    if(!box) return;
+    if(i < digits.length){
+      box.textContent = digits[i];
+      i++;
+      setTimeout(step, 950);
+    } else {
+      box.textContent = '';
+      askSpanInput();
+    }
+  })();
+}
+function askSpanInput(){
+  const sp = state.span;
+  $('itemBody').innerHTML = '<p class="qtext">'+t('spanNow')+'</p>'+
+    '<div class="span-in"><input id="spanIn" type="text" inputmode="numeric" autocomplete="off" placeholder="'+t('spanPh')+'">'+
+    '<button class="btn btn-primary" id="spanOk" type="button">'+t('spanOk')+'</button></div>';
+  const inp = $('spanIn');
+  try{ inp.focus(); }catch(e){}
+  let left = 20;
+  $('itemTimer').hidden = false;
+  $('itemTimer').className = 'pill';
+  $('itemTimer').textContent = t('spanLeft', {s:left});
+  sp.iv = setInterval(function(){
+    left--;
+    $('itemTimer').textContent = t('spanLeft', {s:Math.max(0,left)});
+    if(left<=0){ clearInterval(sp.iv); sp.iv = null; submitSpan(''); }
+  }, 1000);
+  $('spanOk').onclick = function(){ submitSpan(inp.value); };
+  inp.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); submitSpan(inp.value); } });
+}
+function submitSpan(val){
+  const sp = state.span;
+  if(!sp || !sp.cur || sp.cur.done) return;
+  if(sp.iv){ clearInterval(sp.iv); sp.iv = null; }
+  const trial = sp.cur;
+  const clean = String(val||'').replace(/[^0-9]/g,'');
+  const u = (clean === sp.target) ? 1 : 0;
+  trial.done = true; trial.u = u;
+  state.answers.wm.push({b:trial.b, u:u});
+  if(u){
+    if(trial.fwd) sp.fwdBest = Math.max(sp.fwdBest, trial.level);
+    else sp.bwdBest = Math.max(sp.bwdBest, trial.level);
+  }
+  const sibs = sp.plan.filter(function(x){ return x.fwd===trial.fwd && x.level===trial.level; });
+  if(sibs.every(function(x){ return x.done; }) && sibs.every(function(x){ return !x.u; })){
+    const tag = trial.fwd ? 'f' : 'b';
+    sp.dead[tag+trial.level] = true;
+    sp.plan.forEach(function(x){ if(x.fwd===trial.fwd && x.level>trial.level) sp.dead[tag+x.level] = true; });
+  }
+  $('itemTimer').hidden = true;
+  setTimeout(nextSpan, 320);
+}
+
+/* ---------------- processing speed ---------------- */
+function startSpeed(){
+  state.answers.speed = {correct:0, total:0};
+  state.speed = {cur:null};
+  startTimer(subDef('speed').limit, endSubtest);
+  const key = SPEED_SYMBOLS.map(function(s){
+    return '<div class="kc">'+svgCell({s:s.s,n:1,f:'solid',r:0,z:1})+'<b>'+s.d+'</b></div>';
+  }).join('');
+  $('itemBody').innerHTML = '<div class="key">'+key+'</div><div id="speedArea"></div>';
+  nextSpeedTrial();
+}
+function nextSpeedTrial(){
+  const sym = SPEED_SYMBOLS[Math.floor(Math.random()*SPEED_SYMBOLS.length)];
+  const opts = shuffle([1,2,3,4,5]);
+  const area = $('speedArea');
+  if(!area) return;
+  state.speed.cur = sym.d;
+  area.innerHTML = '<p class="qtext center">'+t('speedQ')+'</p>'+
+    '<div class="speed-q">'+svgCell({s:sym.s,n:1,f:'solid',r:0,z:1.15})+'</div>'+
+    '<div class="speed-opts">'+opts.map(function(d){
+      return '<button class="opt" type="button" data-d="'+d+'">'+d+'</button>';
+    }).join('')+'</div>';
+  const btns = area.querySelectorAll('.opt');
+  Array.prototype.forEach.call(btns, function(b){
+    b.addEventListener('click', function(){
+      if(state.answers.speed.total > 400) return;
+      const d = parseInt(b.getAttribute('data-d'),10);
+      state.answers.speed.total++;
+      if(d === state.speed.cur) state.answers.speed.correct++;
+      nextSpeedTrial();
+    });
+  });
+}
+
+/* ---------------- results ---------------- */
+function finish(){
+  stopTimer();
+  state.result = scoreAll(state.answers, state.age);
+  saveHistory(state.result);
+  renderResults(state.result);
+  show('s-results');
+}
+function renderResults(res){
+  const L = I18N[state.lang];
+  $('resIQ').textContent = Math.round(res.iq);
+  $('resCI').textContent = t('resCI', {lo:Math.round(res.lo), hi:Math.round(res.hi)});
+  $('resBand').textContent = L['band'+res.band];
+  $('resPct').textContent = t('resPct', {p:res.pct});
+  const rows = res.subs.map(function(s){
+    const name = t(subDef(s.key).name);
+    let raw;
+    if(s.key==='wm'){
+      const sp = state.answers.wmSpan || {fwd:0, bwd:0};
+      raw = sp.fwd + ' / ' + sp.bwd;
+    } else if(s.key==='speed'){
+      raw = s.raw + ' / ' + state.answers.speed.total;
+    } else {
+      raw = s.raw + ' / 12';
+    }
+    return '<tr><td>'+name+'</td><td class="n"><span class="num">'+raw+'</span></td>'+
+           '<td class="n"><span class="num">'+s.ss.toFixed(1)+'</span></td>'+
+           '<td class="n"><span class="num">'+Math.round(s.ssLo)+' – '+Math.round(s.ssHi)+'</span></td></tr>';
+  }).join('');
+  $('resTbody').innerHTML = rows;
+}
+function saveHistory(res){
+  let h = [];
+  try{ h = JSON.parse(localStorage.getItem(LS_KEY)||'[]'); if(!Array.isArray(h)) h = []; }catch(e){ h = []; }
+  h.unshift({
+    ts: Date.now(), lang: state.lang, age: state.age, name: state.name,
+    iq: Math.round(res.iq), lo: Math.round(res.lo), hi: Math.round(res.hi), band: res.band,
+    subs: res.subs.map(function(s){ return {key:s.key, ss:Math.round(s.ss*10)/10}; })
+  });
+  if(h.length>30) h = h.slice(0,30);
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(h)); }catch(e){}
+}
+function renderHistory(){
+  const L = I18N[state.lang];
+  let h = [];
+  try{ h = JSON.parse(localStorage.getItem(LS_KEY)||'[]'); if(!Array.isArray(h)) h = []; }catch(e){ h = []; }
+  if(!h.length){
+    $('hiList').innerHTML = '<p class="fine">'+L.hiEmpty+'</p>';
+  } else {
+    const loc = L.code==='ar' ? 'ar-MA' : (L.code==='fr' ? 'fr-FR' : 'en-GB');
+    $('hiList').innerHTML = h.map(function(r){
+      let ds = '';
+      try{ ds = new Date(r.ts).toLocaleDateString(loc, {year:'numeric', month:'short', day:'numeric'}); }catch(e){ ds = ''; }
+      return '<div class="hist-item"><div><b>'+r.iq+'</b> <span class="fine num">('+r.lo+' – '+r.hi+')</span>'+
+        '<div class="fine">'+ds+' · '+r.age+' · '+(L['band'+r.band]||'')+'</div></div>'+
+        '<div class="fine num">'+(r.subs||[]).map(function(s){ return s.ss; }).join(' · ')+'</div></div>';
+    }).join('');
+  }
+  show('s-history');
+}
+function renderMethod(){
+  const L = I18N[state.lang];
+  $('methodBody').innerHTML = '<h2>'+L.btnMethod+'</h2>' + L.method.map(function(m){
+    return '<h3>'+m[0]+'</h3><p>'+m[1]+'</p>';
+  }).join('');
+  show('s-method');
+}
+
+/* ---------------- wiring ---------------- */
+Array.prototype.forEach.call(document.querySelectorAll('.lang-btn'), function(b){
+  b.addEventListener('click', function(){
+    applyLang(b.getAttribute('data-lang'));
+    show('s-intro');
+  });
+});
+$('btnStart').addEventListener('click', function(){
+  const a = parseInt($('inAge').value, 10);
+  if(!a || a<10 || a>90){
+    $('inErr').textContent = t('inErrAge');
+    $('inErr').style.display = 'block';
+    return;
+  }
+  $('inErr').style.display = 'none';
+  state.age = a;
+  state.name = $('inName').value.trim();
+  startSession();
+});
+$('btnBegin').addEventListener('click', beginSubtest);
+$('btnSkip').addEventListener('click', function(){
+  const st = SUBTESTS[state.si];
+  if(st.kind==='matrix'){ state.answers.fluid[state.mi] = 0; nextItem(); }
+  else if(st.kind==='verbal' || st.kind==='numeric'){ state.answers[st.kind][state.mi] = 0; nextItem(); }
+});
+$('btnAgain').addEventListener('click', function(){ show('s-intro'); });
+$('btnHist').addEventListener('click', renderHistory);
+$('btnMethod').addEventListener('click', renderMethod);
+$('btnHiBack').addEventListener('click', function(){
+  show(state.result ? 's-results' : 's-intro');
+});
+$('btnMeBack').addEventListener('click', function(){
+  show(state.result ? 's-results' : 's-intro');
+});
+$('btnHiClear').addEventListener('click', function(){
+  try{ localStorage.removeItem(LS_KEY); }catch(e){}
+  renderHistory();
+});
+applyLang('fr');
+show('s-lang');
+})();
+</script>
+</body>
+</html>
