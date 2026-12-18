@@ -108,7 +108,6 @@ a{color:var(--brand)}
 svg text{font-family:inherit}
 @media (max-width:420px){
   .opts{grid-template-columns:1fr}
-  .mxopts{grid-template-columns:1fr 1fr}
   .iq{font-size:3rem}
 }
 @media (min-width:560px){
@@ -1266,6 +1265,8 @@ function saveHistory(res){
 }
 function renderHistory(){
   const L = I18N[state.lang];
+  $('hiTitle').textContent = L.hiTitle;
+  $('hiNote').textContent = L.hiNote;
   let h = [];
   try{ h = JSON.parse(localStorage.getItem(LS_KEY)||'[]'); if(!Array.isArray(h)) h = []; }catch(e){ h = []; }
   if(!h.length){
